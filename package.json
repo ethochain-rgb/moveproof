@@ -1,0 +1,20 @@
+{
+  "name": "moveproof",
+  "version": "0.1.0",
+  "description": "MoveProof: a Solana 'why did it move?' AI agent that proves every number. Data by CoinGecko API.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "tool": "node scripts/tool.js",
+    "eval": "node scripts/eval.js",
+    "test": "node --test test/verify.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

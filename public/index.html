@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MoveProof · why did it move, with proof</title>
+  <meta name="description" content="An AI agent that explains Solana market moves from live CoinGecko onchain data and Solana RPC, and verifies every number before it answers. Data by CoinGecko API." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111722'/%3E%3Cpath d='M7 21l5-5 4 3 6-8' stroke='%232DD4BF' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#111722" stroke="rgba(255,255,255,.08)"/><path d="M7 21l5-5 4 3 6-8" stroke="#2DD4BF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="11" r="2.2" fill="none" stroke="#34D399" stroke-width="1.8"/><path d="M23.6 12.6l2.6 2.6" stroke="#34D399" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <div>
+        <div class="wordmark">MoveProof</div>
+        <div class="tagline">AI Agents · Why did it move, with proof</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="mode" id="mode-cg">CoinGecko …</span>
+      <span class="mode" id="mode-llm">Model …</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Why did it move? Ask, and get proof.</h1>
+      <p class="lede">MoveProof is an AI agent for Solana markets. It plans its own research, calls live CoinGecko onchain data and Solana RPC, and answers with an evidence brief. Before you see it, a self-check verifies every number against the raw data.</p>
+      <form class="search" id="form" autocomplete="off">
+        <input id="q" spellcheck="false" maxlength="300" placeholder="Ask about a Solana token or pool, for example: why did BONK move today?" aria-label="Question" />
+        <button class="btn primary" type="submit" id="go">Ask the agent</button>
+      </form>
+      <div class="chips" id="chips"></div>
+      <div class="status" id="status"></div>
+    </section>
+
+    <section id="results" hidden>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2 main-grid">
+        <div class="card">
+          <div class="card-h"><h2>Agent trace</h2><span class="hint" id="trace-hint">Every step the agent takes, live</span></div>
+          <ol class="trace" id="trace"></ol>
+        </div>
+        <div class="card brief-card">
+          <div class="card-h"><h2>Evidence brief</h2><span class="pill" id="verdict" hidden></span></div>
+          <div id="brief"><div class="empty">The brief appears here once the agent has gathered its evidence and passed the self-check.</div></div>
+        </div>
+      </div>
+
+      <div class="card" id="watch-card" hidden>
+        <div class="card-h">
+          <div><h2>Watch</h2><div class="hint">Re-fetches the exact data behind each claim, without the model, and flags what changed by 5% or more.</div></div>
+          <div class="row-gap"><label class="toggle"><input type="checkbox" id="auto" /> Every 5 min</label><button class="btn sm" id="recheck">Recheck now</button></div>
+        </div>
+        <div id="watch"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>API calls</h2><span class="hint" id="calls-hint"></span></div>
+        <div id="calls" class="calls"></div>
+      </div>
+    </section>
+
+    <section class="grid2 info">
+      <div class="card">
+        <h2>How it works</h2>
+        <ol class="how">
+          <li><span>Plan.</span> The model reads your question and decides which tools to call, often several in parallel.</li>
+          <li><span>Gather.</span> Nine tools: movers, pool search, pool snapshot, price path, trade flow, token pools, token context and market backdrop from the CoinGecko onchain API, plus an onchain activity check through Solana RPC.</li>
+          <li><span>Brief.</span> It submits a brief where every number is a claim tied to an exact field, like <code>c4.largest_rise.pct</code>.</li>
+          <li><span>Self-check.</span> Code, not the model, resolves each reference and compares values. Anything wrong goes back to the agent to fix before you see it.</li>
+          <li><span>Watch.</span> Recheck re-runs the cited calls and shows which facts have changed since.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>Limits</h2>
+        <ul class="limits">
+          <li>Evidence, not advice. MoveProof never says buy or sell and never predicts prices.</li>
+          <li>Trade flow uses the latest 300 trades per pool, which can cover only minutes on a busy pool. The brief says so when it happens.</li>
+          <li>On very busy pools, 1000 Solana signatures cover only a minute or two, so onchain counts are a short sample.</li>
+          <li>It explains moves from market data. News or posts off chain are outside what it can see.</li>
+          <li>Wallets are anonymised. Runs are kept in memory only.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · Solana RPC</span>
+    <span>Built for the CoinGecko × Superteam Long Tail hackathon · <a href="https://github.com/ethochain-rgb/moveproof" target="_blank" rel="noopener">Source</a></span>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -90,7 +90,7 @@ Deploy on Render with [render.yaml](render.yaml): set `COINGECKO_API_KEY` and `L
 
 ## Measured results
 
-Measured on live data on 14 Dec 2026 between 22:25 and 23:00 UTC, with a Google AI Studio key (gemini-3.8-flash, then gemini-3.5-flash once the first model's free daily quota ran out). Raw runs are produced by `npm run eval`.
+Measured on live data on 14 Dec 2026 between 22:20 and 22:50 UTC, with a Google AI Studio key (gemini-3.8-flash, then gemini-3.5-flash once the first model's free daily quota ran out). Raw runs are produced by `npm run eval`.
 
 - 7 questions finished end to end: why did TWO, Punch and BONK move, what is moving in the last hour (twice), and is the move in Punch broad.
 - Tool calls per question: median 8, range 7 to 16. Model turns: median 4, range 3 to 6. Each run used 1 or 2 Solana RPC calls.
